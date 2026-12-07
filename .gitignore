@@ -1,0 +1,66 @@
+# Downloaded dataset splits
+/train/
+/valid/
+/test/
+
+# Downloaded or generated datasets; keep data/raw metadata files
+/data/raw/*
+!/data/raw/README*
+!/data/raw/data.yaml
+/data/interim/
+/data/processed/
+/data/external/
+/data/augmented/
+
+# Model training and evaluation outputs
+/runs/
+/outputs/
+/artifacts/
+/checkpoints/
+/weights/
+/wandb/
+/mlruns/
+/tensorboard/
+*.cache
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.ckpt
+*.safetensors
+
+# Python environments and caches
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Logs and local secrets
+*.log
+/secrets/
+
+# Frontend dependencies and build output, if added
+node_modules/
+/frontend/dist/
+/frontend/build/
+.next/
+.vite/
+
+# IDE and OS files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 10
+names: ['bag', 'dress', 'hat', 'jacket', 'pants', 'shirt', 'shoe', 'shorts', 'skirt', 'sunglass']
+
+roboflow:
+  workspace: object-detection-bounding-box-fg9op
+  project: clothing-detection-scn9m
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/object-detection-bounding-box-fg9op/clothing-detection-scn9m/dataset/1
