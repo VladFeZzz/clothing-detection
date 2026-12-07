@@ -38,6 +38,25 @@ The least frequent class (`hat`) has about 7.5 times fewer annotations than the 
 - No empty label files or malformed YOLO annotation rows were found.
 - No images sharing the same source filename stem occur across different splits.
 
+## Clean seven-class dataset
+
+Create `data/processed/` from the original split folders without moving images between splits:
+
+```powershell
+python scripts/prepare_data.py
+```
+
+The script drops `sunglass` annotations and merges `pants`, `shorts`, and `skirt` into `bottom`. The resulting classes are `bag`, `bottom`, `dress`, `hat`, `shoes`, `outer`, and `top`; images with no remaining objects are omitted. The generated dataset config is `data/processed/data.yaml`, and the processed files are excluded from Git.
+
+Train the clean seven-class model with the default YOLO11n weights, or select YOLO11s:
+
+```powershell
+.\.venv\Scripts\python.exe train.py
+.\.venv\Scripts\python.exe train.py --weights yolo11s.pt
+```
+
+Training automatically selects CUDA, Apple MPS, or CPU, in that order. Results are written to `runs/detect/clean7-yolo11/`.
+
 ## Baseline training
 
 The project uses YOLO11n initialized from pretrained weights. On Windows, create an isolated environment and install the CUDA 12.8 dependencies:
@@ -50,8 +69,8 @@ python -m venv .venv
 Run a short smoke test first, then the baseline training:
 
 ```powershell
-.\.venv\Scripts\python.exe train.py --epochs 1 --fraction 0.01 --name smoke-test
-.\.venv\Scripts\python.exe train.py --epochs 30
+.\.venv\Scripts\python.exe train.py --data data/raw/data.yaml --epochs 1 --fraction 0.01 --name smoke-test
+.\.venv\Scripts\python.exe train.py --data data/raw/data.yaml --epochs 30 --name baseline-yolo11n
 ```
 
 After training, evaluate the best checkpoint once on the held-out test split:
