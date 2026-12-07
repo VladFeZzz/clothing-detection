@@ -37,3 +37,52 @@ The least frequent class (`hat`) has about 7.5 times fewer annotations than the 
 - Every image has a matching label file, and every label file matches an image.
 - No empty label files or malformed YOLO annotation rows were found.
 - No images sharing the same source filename stem occur across different splits.
+
+## Baseline training
+
+The project uses YOLO11n initialized from pretrained weights. On Windows, create an isolated environment and install the CUDA 12.8 dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Run a short smoke test first, then the baseline training:
+
+```powershell
+.\.venv\Scripts\python.exe train.py --epochs 1 --fraction 0.01 --name smoke-test
+.\.venv\Scripts\python.exe train.py --epochs 30
+```
+
+After training, evaluate the best checkpoint once on the held-out test split:
+
+```powershell
+.\.venv\Scripts\python.exe evaluate.py
+```
+
+To preview detections on an image:
+
+```powershell
+.\.venv\Scripts\python.exe predict.py --source data/raw/test/images/42_jpg.rf.7f88a378498499d0505e27c93c8b0dde.jpg
+```
+
+Training and evaluation outputs are written to `runs/detect/`, and prediction images to `runs/predict/`; all are excluded from Git. The first training run downloads the pretrained `yolo11n.pt` weights.
+
+## Baseline test results
+
+YOLO11n trained for 30 epochs at 640 px with batch size 8. On the held-out test set (268 images, 1,046 objects), it achieved precision **0.799**, recall **0.767**, mAP50 **0.794**, and mAP50-95 **0.548**.
+
+| Class | Recall | mAP50 |
+| --- | ---: | ---: |
+| bag | 0.773 | 0.807 |
+| dress | 0.852 | 0.833 |
+| hat | 0.829 | 0.844 |
+| jacket | 0.841 | 0.853 |
+| pants | 0.908 | 0.938 |
+| shirt | 0.794 | 0.834 |
+| shoe | 0.824 | 0.860 |
+| shorts | 0.843 | 0.738 |
+| skirt | 0.843 | 0.901 |
+| sunglass | 0.167 | 0.333 |
+
+`sunglass` is the clearest weakness; review its annotations and add representative training examples before attempting class balancing or stronger augmentation. These are baseline metrics, not a tuned final model.
