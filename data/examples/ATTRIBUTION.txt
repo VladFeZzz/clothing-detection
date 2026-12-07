@@ -1,0 +1,21 @@
+Images in this folder are provided as quick examples in the clothing-detection app.
+
+The following three photos are from Wikimedia Commons:
+
+city-friends.png
+Source: Image provided by the project user in this conversation.
+
+street-alyssa.jpg
+Title: Street Style (Alyssa)
+Author: micadew
+Source: https://commons.wikimedia.org/wiki/File:Street_Style_(Alyssa).jpg
+License: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)
+
+paris-menswear.jpg
+Title: Blogger Alan Cariño attending París Fashion Week.
+Author: KCOMUNICATION
+Source: https://commons.wikimedia.org/wiki/File:Blogger_Alan_Cari%C3%B1o_attending_Par%C3%ADs_Fashion_Week..
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+The Wikimedia photos were downloaded from thumbnail URLs at 960 px width.
+The listed source licenses apply to these resized copies. No endorsement is implied.
